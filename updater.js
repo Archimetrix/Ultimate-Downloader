@@ -1,5 +1,5 @@
 /**
- * YT DOWNLOADER — updater.js
+ * Ultimate Downloader — updater.js
  * Full-tab page for the parts of "Smoother Updates Process" that need a user
  * gesture: picking the extension folder (once) and re-allowing write access.
  */
@@ -11,7 +11,7 @@
   const logEl = document.getElementById('log');
   const params = new URLSearchParams(location.search);
   const current = chrome.runtime.getManifest().version;
-  document.getElementById('ver').textContent = `YT DOWNLOADER · v${current}`;
+  document.getElementById('ver').textContent = `Ultimate Downloader · v${current}`;
 
   let autoTried = false;
 
@@ -66,7 +66,7 @@
     catch (e) { if (e && e.name !== 'AbortError') log(`Couldn't open the folder picker: ${e.message}`, 'error'); return; }
     log('Checking that this is the right folder…');
     if (!(await S.verifyIsLoadedFolder(dir))) {
-      log('That isn\'t the folder Chrome loaded YT DOWNLOADER from. Open chrome://extensions, check the path under "Details", and pick that exact folder (the one containing manifest.json).', 'error');
+      log('That isn\'t the folder Chrome loaded Ultimate Downloader from. Open chrome://extensions, check the path under "Details", and pick that exact folder (the one containing manifest.json).', 'error');
       return;
     }
     await S.saveHandle(dir);
@@ -111,9 +111,9 @@
 
     if (!st.hasFolder) {
       view.innerHTML = `${pill}
-        <p>One-time setup: tell YT DOWNLOADER which folder you loaded it from, so it can replace its own files when an update is ready.</p>
+        <p>One-time setup: tell Ultimate Downloader which folder you loaded it from, so it can replace its own files when an update is ready.</p>
         <ol>
-          <li>Open <code>chrome://extensions</code> → YT DOWNLOADER → <b>Details</b> to see the folder path.</li>
+          <li>Open <code>chrome://extensions</code> → Ultimate Downloader → <b>Details</b> to see the folder path.</li>
           <li>Click <b>Choose folder</b> below and pick that exact folder (the one containing <code>manifest.json</code>).</li>
           <li>Click <b>Allow</b> / <b>Edit files</b> when Chrome asks.</li>
         </ol>
@@ -134,7 +134,7 @@
     }
 
     view.innerHTML = `${pill} <span class="pill">Folder: ${esc(st.folderName)}</span>
-      <p>${hasUpdate ? `YT DOWNLOADER v${esc(info.version)} is ready to install. Your settings are kept.` : 'You\'re all set — future updates will install in one click from the popup.'}</p>
+      <p>${hasUpdate ? `Ultimate Downloader v${esc(info.version)} is ready to install. Your settings are kept.` : 'You\'re all set — future updates will install in one click from the popup.'}</p>
       <div class="row">${hasUpdate ? '<button class="primary" id="go">Install update now</button>' : ''}
         <button id="change">Choose a different folder</button><button id="forget">Disconnect folder</button></div>`;
     const go = view.querySelector('#go'); if (go) go.onclick = runUpdate;

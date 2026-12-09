@@ -120,7 +120,7 @@
    * Once verified the flag is stored forever and nothing is ever re-checked.
    */
   const FREE_LIMIT = 2;
-  const REPO_URL = 'https://github.com/Archimetrix/Yt-Downloader';
+  const REPO_URL = 'https://github.com/Archimetrix/Ultimate-Downloader';
   const gate = { unlocked: false, used: 0, ready: null };
   let starting = 0; // downloads that passed the gate but haven't registered as jobs yet
 
@@ -199,7 +199,7 @@
       const later = btn('Maybe later', 'text', closeGate);
       show(
         mk('div', 'ytdl-gate-emoji', '💛'),
-        mk('h2', 'ytdl-gate-title', 'Enjoying YT DOWNLOADER?'),
+        mk('h2', 'ytdl-gate-title', 'Enjoying Ultimate Downloader?'),
         mk('p', 'ytdl-gate-p', `You’ve used your ${FREE_LIMIT} free downloads. This project is 100% free to use, forever. No limits, no ads, no paywall. Ever.`),
         mk('p', 'ytdl-gate-p', 'If it’s useful to you, please support it with a free GitHub star. It helps other people discover it and encourages me to keep building and improving it.'),
         steps,
@@ -275,7 +275,7 @@
       show(
         mk('div', 'ytdl-gate-emoji', '⭐'),
         mk('h2', 'ytdl-gate-title', 'Almost there. One star to go'),
-        mk('p', 'ytdl-gate-p', 'We couldn’t find your star on Archimetrix/Yt-Downloader yet. Please star the repository first, then come back and press Retry check.'),
+        mk('p', 'ytdl-gate-p', 'We couldn’t find your star on Archimetrix/Ultimate-Downloader yet. Please star the repository first, then come back and press Retry check.'),
         ...(again ? [mk('div', 'ytdl-gate-note', 'Still no star found. Make sure you starred it with the same GitHub account you just authorized.')] : []),
         row, repoLine,
       );

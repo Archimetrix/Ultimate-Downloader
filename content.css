@@ -141,7 +141,7 @@
 .ytdl-pl-item { display: flex; align-items: center; gap: 8px; padding: 5px 8px; cursor: pointer; font-size: 12px; }
 .ytdl-pl-item:hover { background: rgba(255,255,255,.08); }
 .ytdl-pl-item.off { opacity: .45; cursor: default; }
-.ytdl-pl-item input { margin: 0; flex: none; accent-color: #e0302f; }
+.ytdl-pl-item input { margin: 0; flex: none; accent-color: #5b6cff; }
 .ytdl-pl-n { flex: none; width: 24px; color: #888; text-align: right; font-variant-numeric: tabular-nums; }
 .ytdl-pl-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ytdl-pl-d { flex: none; color: #888; font-variant-numeric: tabular-nums; }

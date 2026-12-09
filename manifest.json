@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "YT DOWNLOADER",
-  "short_name": "YT DOWNLOADER",
-  "version": "2.0",
-  "description": "Download YouTube videos and audio in MP4, WebM, MKV or M4A at any quality. Made with love by Archimetrix.",
+  "name": "Ultimate Downloader",
+  "short_name": "Ultimate Downloader",
+  "version": "3.0",
+  "description": "Download from YouTube, Instagram, Facebook, TikTok and X: paste a link or use the button on any video. No server,No telemetry everything runs in your browser.",
   "author": "Archimetrix",
-  "minimum_chrome_version": "111",
+  "minimum_chrome_version": "116",
   "icons": {
     "16": "icons/16.png",
     "32": "icons/32.png",
@@ -16,7 +16,11 @@
   "permissions": [
     "storage",
     "downloads",
-    "alarms"
+    "offscreen",
+    "declarativeNetRequestWithHostAccess",
+    "clipboardRead",
+    "alarms",
+    "activeTab"
   ],
   "host_permissions": [
     "https://i.ytimg.com/*",
@@ -25,10 +29,26 @@
     "https://codeload.github.com/*",
     "https://objects.githubusercontent.com/*",
     "https://release-assets.githubusercontent.com/*",
-    "https://raw.githubusercontent.com/*"
+    "https://raw.githubusercontent.com/*",
+    "https://*.instagram.com/*",
+    "https://*.cdninstagram.com/*",
+    "https://*.facebook.com/*",
+    "https://fb.watch/*",
+    "https://*.fbcdn.net/*",
+    "https://*.tiktok.com/*",
+    "https://*.tiktokcdn.com/*",
+    "https://*.tiktokcdn-us.com/*",
+    "https://*.tiktokv.com/*",
+    "https://*.tiktokv.us/*",
+    "https://*.byteoversea.com/*",
+    "https://*.ibytedtos.com/*",
+    "https://*.muscdn.com/*",
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://*.twimg.com/*"
   ],
   "action": {
-    "default_title": "YT DOWNLOADER - queue & history",
+    "default_title": "Ultimate Downloader",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/16.png",
@@ -67,6 +87,33 @@
       ],
       "css": [
         "content.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.tiktok.com/*",
+        "https://www.facebook.com/*",
+        "https://web.facebook.com/*"
+      ],
+      "js": [
+        "hook-main.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.tiktok.com/*",
+        "https://www.facebook.com/*",
+        "https://web.facebook.com/*",
+        "https://www.instagram.com/*",
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "resolvers.js",
+        "sites.js"
       ],
       "run_at": "document_idle"
     }

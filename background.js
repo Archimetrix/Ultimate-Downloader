@@ -1,5 +1,5 @@
 /*
- * YT DOWNLOADER - background
+ * Ultimate Downloader - background (YouTube folders, cover art, updates, star gate)
  * Copyright 2026 Archimetrix
  * Licensed under the Apache License, Version 2.0
  *
@@ -9,7 +9,7 @@
 'use strict';
 
 // one-click updater engine (shared with updater.html); a missing file must never break downloads
-try { importScripts('smooth-update.js'); } catch (e) { console.warn('[YT DOWNLOADER] smooth-update.js not loaded:', e && e.message); }
+try { importScripts('smooth-update.js'); } catch (e) { console.warn('[Ultimate Downloader] smooth-update.js not loaded:', e && e.message); }
 
 const AUDIO_MARK_RE = /^[~_]?ytdl-audio(?:~|--)/; // Chrome may turn a leading ~ into _; keep in sync with content.js // keep in sync with content.js
 
@@ -128,11 +128,13 @@ chrome.runtime.onMessage.addListener((msg, sender, send) => {
   return true;
 });
 
+importScripts('resolvers.js', 'bg-dl.js');
+
 /* ------------------------------- updates -------------------------------
  * Unpacked extensions can't update themselves, so we check the GitHub
  * Releases of the project once a day (and on demand) and tell the user.
  */
-const REPO = 'Archimetrix/Yt-Downloader';
+const REPO = 'Archimetrix/Ultimate-Downloader';
 const ALARM = 'ytdl-update-check';
 
 const parseVer = (v) => String(v || '').replace(/^v/i, '').split('-')[0].split('.').map((n) => parseInt(n, 10) || 0);
@@ -149,7 +151,7 @@ async function fetchLatest() {
     if (r.ok) {
       const j = await r.json();
       const assets = j.assets || [];
-      const zip = assets.find((a) => /\.zip$/i.test(a.name) && /yt|download/i.test(a.name)) || assets.find((a) => /\.zip$/i.test(a.name));
+      const zip = assets.find((a) => /\.zip$/i.test(a.name) && /ultimate|download|yt/i.test(a.name)) || assets.find((a) => /\.zip$/i.test(a.name));
       const dg = zip && /^sha256:([0-9a-f]{64})$/i.exec(String(zip.digest || ''));
       return {
         version: String(j.tag_name || j.name || '').replace(/^v/i, ''), url: zip ? zip.browser_download_url : j.html_url, page: j.html_url, notes: String(j.body || '').slice(0, 600),
@@ -262,7 +264,7 @@ chrome.runtime.onInstalled.addListener(() => chrome.storage.local.remove('smooth
 const GH = {
   clientId: 'Iv23lixBs8Rjj3AII6C2', // GitHub App > General > Client ID
   owner: 'Archimetrix',
-  repo: 'Yt-Downloader',
+  repo: 'Ultimate-Downloader',
 };
 const GH_FORM = { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' };
 const form = (o) => new URLSearchParams(o).toString();

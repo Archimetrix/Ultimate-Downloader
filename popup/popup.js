@@ -1,5 +1,5 @@
-// YT DOWNLOADER - popup. Apache-2.0.
-const DEFAULTS = { askEveryTime: true, defaultType: 'video', defaultHeight: 'best', defaultAudio: 'opus', defaultContainer: 'mp4', autoUpdateCheck: true, maxParallel: 2, coverArt: 'auto', plBanner: true };
+// Downloader - popup (YouTube tabs from YT DOWNLOADER by Archimetrix). Apache-2.0.
+const DEFAULTS = { askEveryTime: true, defaultType: 'video', defaultHeight: 'best', defaultAudio: 'opus', defaultContainer: 'mp4', maxParallel: 2, coverArt: 'auto', plBanner: true };
 const $ = (s) => document.querySelector(s);
 const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="54"><rect width="96" height="54" fill="#8884"/><path d="M40 17l20 10-20 10z" fill="#8888"/></svg>');
 const thumbUrl = (id) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`;
@@ -8,12 +8,30 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const withFallback = (img, id) => { img.alt = ''; img.decoding = 'async'; img.src = thumbUrl(id); img.addEventListener('error', () => { img.src = PLACEHOLDER; }, { once: true }); return img; };
 
 /* ------------------------------- tabs ------------------------------- */
+// top level: Download | YouTube
 document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
-  document.querySelectorAll('.tab, .panel').forEach((x) => x.classList.remove('active'));
-  t.classList.add('active');
-  $('#' + t.dataset.tab).classList.add('active');
+  document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x === t));
+  $('#dl').classList.toggle('active', t.dataset.tab === 'dl');
+  $('#yt').classList.toggle('active', t.dataset.tab === 'yt');
+  chrome.storage.local.set({ popTab: t.dataset.tab });
+  window.UD && window.UD.sync();
+  if (t.dataset.tab === 'yt') paintHistory(true);
+}));
+// inside YouTube: Queue | Playlist | History | Settings
+document.querySelectorAll('.subtab').forEach((t) => t.addEventListener('click', () => {
+  document.querySelectorAll('.subtab').forEach((x) => x.classList.toggle('active', x === t));
+  document.querySelectorAll('.ytmain > .panel').forEach((x) => x.classList.toggle('active', x.id === t.dataset.tab));
+  chrome.storage.local.set({ popSub: t.dataset.tab });
   if (t.dataset.tab === 'history') paintHistory(true);
 }));
+// total of running YouTube work on the YouTube tab itself, so it is visible from Download
+function paintYtBadge() { const n = (Number($('#qbadge').textContent) || 0) * ($('#qbadge').hidden ? 0 : 1) + (Number($('#pbadge').textContent) || 0) * ($('#pbadge').hidden ? 0 : 1); $('#ytbadge').hidden = !n; $('#ytbadge').textContent = n; }
+setInterval(paintYtBadge, 1000);
+// reopen where you left off
+chrome.storage.local.get(['popTab', 'popSub']).then(({ popTab, popSub }) => {
+  if (popSub) document.querySelector(`.subtab[data-tab="${popSub}"]`)?.click();
+  if (popTab === 'yt') document.querySelector('.tab[data-tab="yt"]')?.click();
+});
 
 const STALE_MS = 20000; // a running job that stops reporting means its tab is gone
 /* ----------------------------- PLAYLIST ----------------------------- *
@@ -316,7 +334,7 @@ async function loadSettings() {
   $('#height').value = s.defaultHeight; $('#audio').value = s.defaultAudio;
   $('#container').value = ['mp4', 'webm', 'mkv'].includes(s.defaultContainer) ? s.defaultContainer : 'mp4';
   $('#cover').value = ['auto', 'square', 'original', 'off'].includes(s.coverArt) ? s.coverArt : 'auto';
-  $('#autoupdate').value = s.autoUpdateCheck ? '1' : '0'; $('#parallel').value = String(s.maxParallel); $('#plbanner').value = s.plBanner === false ? '0' : '1';
+  $('#curver').textContent = chrome.runtime.getManifest().version; $('#parallel').value = String(s.maxParallel); $('#plbanner').value = s.plBanner === false ? '0' : '1';
   paintSettings();
 }
 function saveSettings() {
@@ -324,12 +342,14 @@ function saveSettings() {
   chrome.storage.sync.set({
     askEveryTime: radio('mode').value === 'ask',
     defaultType: radio('type').value, defaultHeight: $('#height').value, defaultAudio: $('#audio').value, defaultContainer: $('#container').value,
-    autoUpdateCheck: $('#autoupdate').value === '1', videoFolder: $('#videofolder').value.trim(), audioFolder: $('#audiofolder').value.trim(),
+    videoFolder: $('#videofolder').value.trim(), audioFolder: $('#audiofolder').value.trim(),
     maxParallel: Number($('#parallel').value), coverArt: $('#cover').value, plBanner: $('#plbanner').value === '1',
   });
 }
-document.querySelectorAll('input[name=mode], input[name=type], #height, #audio, #container, #parallel, #plbanner, #cover, #autoupdate, #videofolder, #audiofolder').forEach((e) => e.addEventListener('change', saveSettings));
+document.querySelectorAll('input[name=mode], input[name=type], #height, #audio, #container, #parallel, #plbanner, #cover, #videofolder, #audiofolder').forEach((e) => e.addEventListener('change', saveSettings));
 loadSettings();
+
+{ const av = document.querySelector('.avatar'); const hide = () => { av.style.display = 'none'; }; av.addEventListener('error', hide, { once: true }); if (av.complete && av.naturalWidth === 0) hide(); }
 
 /* ------------------------------ UPDATES ------------------------------ */
 const ago = (ts) => { if (!ts) return 'never'; const m = Math.round((Date.now() - ts) / 6e4); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
@@ -366,7 +386,7 @@ function showProgress(p) {
   const bar = $('#upbar'); bar.hidden = false; bar.classList.toggle('err', p.phase === 'error');
   bar.firstElementChild.style.width = (p.phase === 'error' ? 100 : p.pct) + '%';
   $('#upsub').className = p.phase === 'error' ? 'err' : '';
-  $('#upsub').textContent = p.phase === 'done' ? 'Updated. Refresh your YouTube tabs after it reloads.' : p.text;
+  $('#upsub').textContent = p.phase === 'done' ? 'Updated. Refresh your open tabs after it reloads.' : p.text;
 }
 async function refreshSmooth() {
   try { smooth = (await chrome.runtime.sendMessage({ type: 'ytdl:smooth-status' })) || smooth; } catch { /* worker asleep: keep defaults */ }
@@ -409,3 +429,7 @@ chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.up
 refreshSmooth();
 
 { const av = document.querySelector('.avatar'); const hide = () => { av.style.display = 'none'; }; av.addEventListener('error', hide, { once: true }); if (av.complete && av.naturalWidth === 0) hide(); }
+
+// daily-check switch lives in the gear settings
+chrome.storage.sync.get({ autoUpdateCheck: true }).then((s) => { $('#autoupdate').value = s.autoUpdateCheck ? '1' : '0'; });
+$('#autoupdate').addEventListener('change', () => chrome.storage.sync.set({ autoUpdateCheck: $('#autoupdate').value === '1' }));

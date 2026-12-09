@@ -2,10 +2,10 @@
 
 **Last updated: October 2026**
 
-Please read this carefully before installing or using YT DOWNLOADER ("the Software"). By installing, running, or distributing the Software you confirm that you have read, understood, and agreed to this disclaimer.
+Please read this carefully before installing or using ULTIMATE DOWNLOADER ("the Software"). By installing, running, or distributing the Software you confirm that you have read, understood, and agreed to this disclaimer.
 
 ## 1. No affiliation
-The Software is an independent, community project. It is **not affiliated with, authorized, endorsed, sponsored, or approved by YouTube, Google LLC, Alphabet Inc., or any of their subsidiaries**. "YouTube" and related names and logos are trademarks of their respective owners and are used here only to describe what the Software works with.
+The Software is an independent, community project. It is **not affiliated with, authorized, endorsed, sponsored, or approved by YouTube, Google LLC, Alphabet Inc.,TikTok,X,Instagram,Facebook**. "YouTube" and related names and logos are trademarks of their respective owners and are used here only to describe what the Software works with.
 
 ## 2. Personal, lawful use only
 The Software is provided for **personal, non-commercial use** with content that you **own**, that is in the **public domain**, that is **licensed in a way that allows downloading** (for example Creative Commons), or that you have **explicit permission** from the rights holder to download.
@@ -18,9 +18,11 @@ You are solely responsible for deciding whether a particular download is lawful 
 
 ## 3. Third-party terms of service
 Downloading content from YouTube may **violate YouTube's Terms of Service** and may be restricted by copyright and anti-circumvention laws in your jurisdiction. The Software may also stop working at any time if YouTube changes its service. Your use of YouTube remains subject to YouTube's own terms, and any consequence of breaching them (including suspension or termination of your account) is your responsibility alone.
+All other social sites is safe things can break anytime -and use with responsibility and only download things if you have permission .
 
 ## 4. Use at your own risk
 The Software is provided **"AS IS" and "AS AVAILABLE", without warranty of any kind**, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, accuracy, reliability, availability, and non-infringement. The author does not guarantee that the Software will be error-free, uninterrupted, secure, or compatible with your browser, device, or any future version of YouTube or Chrome.
+
 
 ## 5. Limitation of liability
 To the maximum extent permitted by applicable law, **the author(s) and contributors shall not be liable** for any direct, indirect, incidental, special, consequential, exemplary, or punitive damages, or for any claim, loss, or legal action, arising out of or related to the use of, or inability to use, the Software. This includes, without limitation, copyright claims, account suspensions, loss of data, device problems, or any misuse of the Software by you or by anyone else.
@@ -32,7 +34,7 @@ You alone are responsible for how you use the Software and for the content you d
 The Software does not collect, sell, or transmit your personal data to the author. Settings and history are stored locally in your browser. The only network requests it makes are to YouTube (to download the media you request), to `i.ytimg.com` (thumbnails), to GitHub (update check, avatar), and to the donation links if you click them.
 
 ## 8. Third-party components
-The Software includes open-source libraries under their own licenses (see `THIRD_PARTY_NOTICES.md`). Those components are provided by their respective authors, who are not responsible for this Software.
+The Software includes open-source libraries under their own licenses like googlevideo,mediabunny Those components are provided by their respective authors, who are not responsible for this Software.
 
 ## 9. Changes, takedown, and discontinuation
 The author may modify, suspend, or discontinue the Software or this repository at any time, without notice, including in response to a legal request or platform policy. Nothing here obliges the author to provide support, updates, or continued availability.
@@ -43,4 +45,5 @@ If any part of this disclaimer is held unenforceable, the remaining parts stay i
 ---
 
 **If you do not agree with these terms, do not install or use the Software.**
-If you are a rights holder and have a concern about this project, please open an issue or contact the author through the GitHub repository.
+
+**If you are a rights holder and have a concern about this project, please open an issue or contact the author through the GitHub repository.**

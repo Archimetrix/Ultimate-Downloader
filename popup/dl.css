@@ -1,0 +1,46 @@
+/* Downloader - paste-a-link tab */
+.plats { display:flex; gap:4px; flex-wrap:wrap; margin:8px 0 10px; }
+.plat { flex:1 1 auto; padding:6px 9px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--muted); font:600 12px inherit; font-family:inherit; cursor:pointer; white-space:nowrap; }
+.plat:hover { color:var(--text); }
+.plat.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+.pastebox { display:flex; gap:6px; align-items:center; }
+.pastebox input { flex:1; min-width:0; }
+.gobtn { width:100%; margin-top:8px; height:36px; border:0; border-radius:11px; background:var(--accent); color:#fff; font:700 13px inherit; font-family:inherit; cursor:pointer; }
+.gobtn:disabled { opacity:.6; cursor:default; }
+#dlhint { margin-top:8px; }
+#dlhint.bad, .reserr { color:var(--bad); }
+.reserr { margin:10px 2px 0; font-size:12px; }
+.result { margin-top:12px; padding:10px; border-radius:14px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow); }
+.result .top { display:flex; gap:10px; align-items:center; }
+.result .thumb { width:72px; height:72px; }
+.result .rt { font-weight:700; font-size:13px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.result .ra { color:var(--muted); font-size:12px; margin-top:2px; }
+.opts { display:flex; flex-direction:column; gap:6px; margin-top:10px; }
+.opt { display:flex; justify-content:space-between; align-items:center; gap:8px; height:34px; padding:0 12px; border:1px solid var(--line); border-radius:10px; background:var(--card2); color:var(--text); font:600 12.5px inherit; font-family:inherit; cursor:pointer; text-align:left; }
+.opt:hover { border-color:var(--accent); }
+.opt.started { border-color:var(--ok); color:var(--ok); }
+.opt .k { color:var(--muted); font-weight:500; font-size:11.5px; }
+.toolbar.tight { padding:0; margin-bottom:2px; }
+.toolbar.tight h2 { margin:0; }
+.cards.flush { padding:6px 0 0; }
+.qcard .thumb.sq { width:47px; height:47px; }
+.qcard .ok { color:var(--ok); }
+
+/* gear + settings view */
+header .gear { margin-left:auto; flex:none; display:grid; place-items:center; width:32px; height:32px; border:0; border-radius:50%; background:var(--card2); color:var(--muted); cursor:pointer; transition:color .15s,background .15s; }
+header .gear:hover { color:var(--text); background:var(--line); }
+.gpanel { z-index:5; background:var(--bg); }
+.gpanel .toolbar { padding-top:10px; }
+.tog { appearance:none; -webkit-appearance:none; flex:none; width:36px; height:20px; border-radius:999px; background:var(--card2); border:1px solid var(--line); position:relative; cursor:pointer; transition:background .15s; margin:0; }
+.tog::after { content:""; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:var(--muted); transition:transform .15s,background .15s; }
+.tog:checked { background:var(--accent); border-color:var(--accent); }
+.tog:checked::after { transform:translateX(16px); background:#fff; }
+.plat[hidden] { display:none; }
+
+body.ingear > nav.tabs { display:none; }
+#dl > footer.credit { flex:none; }
+
+/* report-issue button (sits left of the gear) */
+header .gear.bug { text-decoration:none; margin-left:auto; }
+header .gear.bug + .gear { margin-left:-4px; }
+header .gear.bug:hover { transform:none; }
