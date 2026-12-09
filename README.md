@@ -140,15 +140,7 @@ icons/                logo in all sizes
 | "No release found yet" | Normal until a release with a zip exists on GitHub. |
 | Update says "not newer" | The release tag and `manifest.json` version must match and be higher than the installed one. |
 
-## 🛡 For maintainers: publishing a release
 
-The updater in every installed copy (including old YT DOWNLOADER builds) depends on these rules:
-
-1. **Keep the `"key"` in `manifest.json` unchanged.** It keeps the extension ID, so settings and history survive an update. The updater refuses packages with a different key.
-2. **Always raise `"version"`** (3.0 → 3.1 …). Never reuse or lower it.
-3. Create a GitHub **Release** whose **tag equals the manifest version** (`v3.1` or `3.1`).
-4. Attach one **`.zip`** asset (for example `Ultimate-Downloader-v3.1.zip`) whose root contains `manifest.json`, directly or inside a single folder. GitHub's automatic SHA-256 digest is used when present.
-5. Don't remove files the manifest or service worker needs; files that disappear from a release are cleaned up automatically on the next update.
 
 ## 🚫 Not supported
 - Live streams, DRM-protected media, and anything the site won't play for your account.
